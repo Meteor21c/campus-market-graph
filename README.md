@@ -16,9 +16,9 @@
    - 自动校验全部在架、参与者互异，并通过“环内最小编号旋转规范化”对等价环去重（同时保留不同交付方向）；
    - 前端基于 **AntV G6 4.8** 渲染交互式有向闭环图，并与右侧逐步交接清单双向悬停高亮联动。
 5. **课程报告特色小创新**：
-   - **Neo4j 全图谱交互浏览器（`/graph`）**：直观查看全部学生、发布单与 `CAN_GIVE` 网络，支持高亮双人环/三人环及节点详情检查；
+   - **Neo4j 全图谱交互浏览器（`/graph`）**：基于连通分量分组与紧凑/全景自适应布局可视化全部学生、发布单与 `CAN_GIVE` 网络，支持边标签防遮挡避让、画布缩放、双/三人环过滤及学生/发布单双类型节点检查器；
    - **闭环缺口提示（Gap Hints）**：当某物品暂无闭环时，沿图 1 跳邻接链自动提示“还差哪一条互补发布单即可形成闭环”，并支持一键预填发布；
-   - **Cypher 透明查询面板 & R1–R7 图数据体检台（`/diagnostics`）**：实时展示执行的 Cypher、毫秒级耗时与七项完整性核查结果，支持一键切换课堂演示剧本。
+   - **Cypher 透明查询面板 & R1–R7 图数据体检台（`/diagnostics`）**：实时展示执行的 Cypher、毫秒级耗时与七项完整性核查结果，支持一键切换 4 种答辩演示剧本（含 `demo_panorama.json` 21 学生/27 发布单扩展图谱）。
 
 ## 技术栈
 
@@ -45,13 +45,16 @@ campus-market/
 │   │   ├── services/              # AuthService / ListingService / MatchService / ImportService
 │   │   ├── scripts/               # import_demo.py（幂等导入）与 check_integrity.py（R1-R7 体检）
 │   │   └── main.py                # 应用入口、中间件与可选静态前端托管
-│   ├── data/demo_seed.json        # 标准演示数据集（10 品类 / 7 学生 / 9 发布单）
+│   ├── data/
+│   │   ├── demo_seed.json         # 标准演示数据集（10 品类 / 7 学生 / 9 发布单）
+│   │   └── demo_panorama.json     # 扩展图谱数据集（追加 14 学生 / 18 发布单，合用共 21 人 / 27 单）
 │   ├── tests/                     # 单元测试、真实 Neo4j 集成测试、可靠性与并发测试
 │   └── Dockerfile
 ├── frontend/
 │   ├── src/
 │   │   ├── api/                   # 统一 fetch 客户端与错误归一
-│   │   ├── components/            # Layout / ListingCard / MatchGraph(G6) / TransferList / PublishForm
+│   │   ├── assets/                # 集市首页主题封面图（campus-swap.webp）
+│   │   ├── components/            # Layout / ListingCard / CategoryArtwork / MatchGraph(G6) / TransferList / PublishForm
 │   │   ├── pages/                 # Market / ListingDetail / Match / GraphExplorer / MyListings / Auth / Diagnostics
 │   │   └── context/               # 会话状态上下文
 │   ├── nginx.conf
@@ -125,7 +128,7 @@ mypy app
 | Neo4j 持久化 & 断连恢复 | RT-04 重启计数校验 / RT-05 停库 503 自动恢复 | **全部通过（恢复 1.65s）** | [persistence_and_503.json](docs/test_evidence/persistence_and_503.json) |
 | 图数据完整性 | R1–R7 规则核查 + 5 项全局唯一约束 | **异常计数全为 0** | [graph_integrity.json](docs/test_evidence/graph_integrity.json) |
 | 并发性能压测 | PT-01～PT-06（最高 509 单 / 14,031 边） | **列表/双人/三人 P95 ≈ 103–105ms，0% 错** | [perf_benchmark.json](docs/test_evidence/perf_benchmark.json) |
-| 浏览器端到端 & 响应式 | 9 组 Playwright 流程（Chrome & Edge，1440/768/375px） | **9/9 通过，零横向溢出** | [e2e_report.json](docs/test_evidence/e2e_report.json) |
+| 浏览器端到端 & 响应式 | 10 组 Playwright 流程（含扩展图谱，Chrome & Edge，1440/768/375px） | **10/10 通过，零横向溢出** | [e2e_report.json](docs/test_evidence/e2e_report.json) |
 
 ## 系统实机截图
 
@@ -135,10 +138,13 @@ mypy app
 ### 三人交换闭环（AntV G6 有向环 + 交接清单双向高亮 + Cypher 参数化透视）
 ![三人交换闭环](docs/screenshots/02_match_3cycle_desktop.png)
 
-### Neo4j 校园交换图谱全景
-![图谱全景](docs/screenshots/05_graph_explorer_desktop.png)
+### Neo4j 校园交换图谱（标准集紧凑分组视图）
+![标准图谱](docs/screenshots/05_graph_explorer_desktop.png)
 
-### 图数据 R1–R7 实时体检与课堂演示剧本控制台
+### Neo4j 扩展图谱全景（21 学生 / 27 发布单 / 40 条可给关系）
+![扩展图谱全景](docs/screenshots/10_graph_panorama_desktop.png)
+
+### 图数据 R1–R7 实时体检与答辩演示剧本控制台
 ![图数据体检](docs/screenshots/07_diagnostics_integrity.png)
 
 ### 并发性能基准实测对比

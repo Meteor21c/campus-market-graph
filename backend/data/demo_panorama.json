@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "dataset": "campus-market-panorama-v1",
+    "description": "图谱全景扩展示例，与标准演示数据合用。含双人互换、三人闭环、单向意向和已下架发布。"
+  },
+  "categories": [],
+  "students": [
+    {
+      "id": "stu-101",
+      "studentNo": "20261101",
+      "name": "白榆",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:05:00Z"
+    },
+    {
+      "id": "stu-102",
+      "studentNo": "20261102",
+      "name": "小满",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:10:00Z"
+    },
+    {
+      "id": "stu-103",
+      "studentNo": "20261103",
+      "name": "南风",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:15:00Z"
+    },
+    {
+      "id": "stu-104",
+      "studentNo": "20261104",
+      "name": "听雨",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:20:00Z"
+    },
+    {
+      "id": "stu-105",
+      "studentNo": "20261105",
+      "name": "石竹",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:25:00Z"
+    },
+    {
+      "id": "stu-106",
+      "studentNo": "20261106",
+      "name": "青禾",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:30:00Z"
+    },
+    {
+      "id": "stu-107",
+      "studentNo": "20261107",
+      "name": "云杉",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:35:00Z"
+    },
+    {
+      "id": "stu-108",
+      "studentNo": "20261108",
+      "name": "长夏",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:40:00Z"
+    },
+    {
+      "id": "stu-109",
+      "studentNo": "20261109",
+      "name": "栖梧",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:45:00Z"
+    },
+    {
+      "id": "stu-110",
+      "studentNo": "20261110",
+      "name": "远山",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:50:00Z"
+    },
+    {
+      "id": "stu-111",
+      "studentNo": "20261111",
+      "name": "午后",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T01:55:00Z"
+    },
+    {
+      "id": "stu-112",
+      "studentNo": "20261112",
+      "name": "小鹭",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T02:00:00Z"
+    },
+    {
+      "id": "stu-113",
+      "studentNo": "20261113",
+      "name": "青岚",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T02:05:00Z"
+    },
+    {
+      "id": "stu-114",
+      "studentNo": "20261114",
+      "name": "北辰",
+      "password": "panorama-demo-2026",
+      "createdAt": "2026-11-25T02:10:00Z"
+    }
+  ],
+  "listings": [
+    {
+      "id": "L101",
+      "ownerId": "stu-101",
+      "title": "轻量防泼水运动双肩包",
+      "description": "双层主仓，侧袋可放水杯，肩带与拉链完好。",
+      "offerCategory": "CLOTH",
+      "wantCategory": "SPORT",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T02:00:00Z",
+      "updatedAt": "2026-11-25T02:00:00Z"
+    },
+    {
+      "id": "L102",
+      "ownerId": "stu-102",
+      "title": "可调节钢丝跳绳",
+      "description": "手柄转轴顺畅，附备用绳与收纳袋。",
+      "offerCategory": "SPORT",
+      "wantCategory": "CLOTH",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T05:00:00Z",
+      "updatedAt": "2026-11-25T05:00:00Z"
+    },
+    {
+      "id": "L103",
+      "ownerId": "stu-103",
+      "title": "迷你家用棘轮扳手套装",
+      "description": "公制套筒齐全，宿舍装配桌椅时用过几次。",
+      "offerCategory": "TOOL",
+      "wantCategory": "CLOTH",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T08:00:00Z",
+      "updatedAt": "2026-11-25T08:00:00Z"
+    },
+    {
+      "id": "L104",
+      "ownerId": "stu-104",
+      "title": "布艺软尺与剪刀工具组",
+      "description": "软尺刻度清楚，剪刀刃口完好，适合手工裁剪。",
+      "offerCategory": "TOOL",
+      "wantCategory": "CLOTH",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T11:00:00Z",
+      "updatedAt": "2026-11-25T11:00:00Z"
+    },
+    {
+      "id": "L105",
+      "ownerId": "stu-105",
+      "title": "携带式五金工具收纳盒",
+      "description": "双层可分隔，锁扣完好，适合整理小工具。",
+      "offerCategory": "TOOL",
+      "wantCategory": "SPORT",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T14:00:00Z",
+      "updatedAt": "2026-11-25T14:00:00Z"
+    },
+    {
+      "id": "L106",
+      "ownerId": "stu-106",
+      "title": "便携式自行车内六角套装",
+      "description": "折叠式设计，含常见六角规格，可用于日常调试车座。",
+      "offerCategory": "TOOL",
+      "wantCategory": "SPORT",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T17:00:00Z",
+      "updatedAt": "2026-11-25T17:00:00Z"
+    },
+    {
+      "id": "L107",
+      "ownerId": "stu-107",
+      "title": "校园风景明信片一套",
+      "description": "共八张，已用卡套分别封装，背面未书写。",
+      "offerCategory": "OTHER",
+      "wantCategory": "DORM",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T20:00:00Z",
+      "updatedAt": "2026-11-25T20:00:00Z"
+    },
+    {
+      "id": "L108",
+      "ownerId": "stu-108",
+      "title": "短柄折叠六角扳手组",
+      "description": "六种规格，适合紧固宿舍小家具，附尺寸标签。",
+      "offerCategory": "TOOL",
+      "wantCategory": "LIFE",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-25T23:00:00Z",
+      "updatedAt": "2026-11-25T23:00:00Z"
+    },
+    {
+      "id": "L109",
+      "ownerId": "stu-109",
+      "title": "可叠放桌面置物架",
+      "description": "两层结构，宽约三十厘米，层板可拆卸清洁。",
+      "offerCategory": "DORM",
+      "wantCategory": "DIGI",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T02:00:00Z",
+      "updatedAt": "2026-11-26T02:00:00Z"
+    },
+    {
+      "id": "L110",
+      "ownerId": "stu-110",
+      "title": "立式铝合金笔记本支架",
+      "description": "可调槽宽，带防滑硅胶垫，适合侧放笔记本。",
+      "offerCategory": "DIGI",
+      "wantCategory": "OTHER",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T05:00:00Z",
+      "updatedAt": "2026-11-26T05:00:00Z"
+    },
+    {
+      "id": "L111",
+      "ownerId": "stu-111",
+      "title": "床边夹装置物篮",
+      "description": "夹具带软垫，适合夹在床边，附隔板一块。",
+      "offerCategory": "DORM",
+      "wantCategory": "DIGI",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T08:00:00Z",
+      "updatedAt": "2026-11-26T08:00:00Z"
+    },
+    {
+      "id": "L112",
+      "ownerId": "stu-112",
+      "title": "多规格尼龙扎带和理线钳",
+      "description": "含两种长度的扎带与手动剪钳，配件分类收纳。",
+      "offerCategory": "TOOL",
+      "wantCategory": "DORM",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T11:00:00Z",
+      "updatedAt": "2026-11-26T11:00:00Z"
+    },
+    {
+      "id": "L113",
+      "ownerId": "stu-101",
+      "title": "直角尺和小型水平尺",
+      "description": "刻度清晰，水平泡完好，可用于测量和模型制作。",
+      "offerCategory": "TOOL",
+      "wantCategory": "BOOK",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T14:00:00Z",
+      "updatedAt": "2026-11-26T14:00:00Z"
+    },
+    {
+      "id": "L114",
+      "ownerId": "stu-104",
+      "title": "精密电子维修拆装工具包",
+      "description": "含撬片、镊子与精密批头，配便携工具袋。",
+      "offerCategory": "TOOL",
+      "wantCategory": "ELEC",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T17:00:00Z",
+      "updatedAt": "2026-11-26T17:00:00Z"
+    },
+    {
+      "id": "L115",
+      "ownerId": "stu-113",
+      "title": "手作模型夹具和打磨棒",
+      "description": "两只小夹具与三种粗细的打磨棒，适合修整模型。",
+      "offerCategory": "TOOL",
+      "wantCategory": "OTHER",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T20:00:00Z",
+      "updatedAt": "2026-11-26T20:00:00Z"
+    },
+    {
+      "id": "L116",
+      "ownerId": "stu-114",
+      "title": "轻薄 USB-C 扩展坞",
+      "description": "带 HDMI、USB-A 与读卡槽，先前用于连接会议室投影。",
+      "offerCategory": "DIGI",
+      "wantCategory": "DORM",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-26T23:00:00Z",
+      "updatedAt": "2026-11-26T23:00:00Z"
+    },
+    {
+      "id": "L117",
+      "ownerId": "stu-105",
+      "title": "加厚帆布电脑内胆包",
+      "description": "适合十三英寸轻薄电脑，内衬与拉链无破损。",
+      "offerCategory": "CLOTH",
+      "wantCategory": "TOOL",
+      "status": "OFF_SHELF",
+      "createdAt": "2026-11-27T02:00:00Z",
+      "updatedAt": "2026-11-27T02:00:00Z"
+    },
+    {
+      "id": "L118",
+      "ownerId": "stu-107",
+      "title": "可拆洗网布腰靠",
+      "description": "透气网布，固定带可调，靠垫套可拆洗。",
+      "offerCategory": "DORM",
+      "wantCategory": "OTHER",
+      "status": "OFF_SHELF",
+      "createdAt": "2026-11-27T05:00:00Z",
+      "updatedAt": "2026-11-27T05:00:00Z"
+    }
+  ]
+}

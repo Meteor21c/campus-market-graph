@@ -174,7 +174,7 @@ export const apiClient = {
       body: JSON.stringify({ force: true }),
     });
   },
-  switchDemoScenario(scenario: 'default' | 'before_bing' | 'two_cycle_bonus') {
+  switchDemoScenario(scenario: 'default' | 'before_bing' | 'two_cycle_bonus' | 'panorama') {
     return request<Record<string, unknown>>('/api/demo/scenario', {
       method: 'POST',
       body: JSON.stringify({ scenario }),

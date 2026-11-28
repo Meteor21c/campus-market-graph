@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, GitBranch, Network, Package, Share2, User } from 'lucide-react';
+import { CategoryArtwork } from '../components/CategoryArtwork';
 import { apiClient, ApiError } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import type { ListingView } from '../types/api';
@@ -56,121 +57,59 @@ export const ListingDetailPage: React.FC = () => {
   const isOnShelf = listing.status === 'ON_SHELF';
   const isOwner = user?.id === listing.ownerId;
 
+  const date = new Date(listing.updatedAt);
+  const updated = Number.isNaN(date.getTime())
+    ? listing.updatedAt
+    : new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+
   return (
-    <div style={{ maxWidth: 860, margin: '0 auto' }}>
-      <div style={{ marginBottom: 14 }}>
-        <Link to="/" className="btn btn-ghost btn-sm">
-          <ArrowLeft size={14} />
-          <span>返回集市</span>
-        </Link>
-      </div>
-
-      <article className="card card-padded">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: 12,
-            flexWrap: 'wrap',
-            marginBottom: 14,
-          }}
-        >
-          <div>
-            <span className="badge badge-primary" style={{ marginBottom: 8 }}>
-              发布编号：{listing.id}
+    <div className="listing-detail-page">
+      <Link to="/" className="btn btn-ghost btn-sm detail-back">
+        <ArrowLeft size={15} /> 返回集市
+      </Link>
+      <article className="card detail-panel">
+        <div className="detail-artwork">
+          <CategoryArtwork code={listing.offerCategory} />
+          <span className="listing-art-label">{listing.offerCategoryName}</span>
+        </div>
+        <div className="detail-content">
+          <div className="detail-eyebrow">
+            <span className={`badge ${isOnShelf ? 'badge-on' : 'badge-off'}`}>
+              {isOnShelf ? '在架' : '已下架'}
             </span>
-            <h1 className="page-title" style={{ marginBottom: 0 }}>
-              {listing.title}
-            </h1>
+            <span>发布编号 {listing.id}</span>
           </div>
-          <span className={`badge ${isOnShelf ? 'badge-on' : 'badge-off'}`}>
-            {isOnShelf ? '在架 · 参与匹配' : '已下架 · 暂不参与匹配'}
-          </span>
-        </div>
-
-        <div className="exchange-strip" style={{ padding: '14px 16px', marginBottom: 18 }}>
-          <span className="exchange-cat offer" style={{ fontSize: 15 }}>
-            提供品类：{listing.offerCategoryName}
-          </span>
-          <ArrowRight size={18} style={{ color: '#64748b' }} />
-          <span className="exchange-cat want" style={{ fontSize: 15 }}>
-            期望品类：{listing.wantCategoryName}
-          </span>
-        </div>
-
-        <div style={{ marginBottom: 20 }}>
-          <h2 style={{ fontSize: 15, margin: '0 0 8px', color: '#334155' }}>物品描述与成色说明</h2>
-          <p style={{ margin: 0, color: '#1e293b', fontSize: 15 }}>
-            {listing.description || '发布者暂未补充说明。'}
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: 12,
-            padding: 14,
-            background: '#f8fafc',
-            borderRadius: 10,
-            border: '1px solid #e2e8f0',
-            marginBottom: 20,
-          }}
-        >
-          <div>
-            <div style={{ fontSize: 13, color: '#64748b' }}>
-              <User size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
-              发布同学
-            </div>
-            <div style={{ fontWeight: 600 }}>{listing.ownerName}</div>
+          <h1 className="page-title">{listing.title}</h1>
+          <div className="exchange-strip" aria-label="品类交换关系">
+            <div className="exchange-cat offer"><small>提供</small>{listing.offerCategoryName}</div>
+            <ArrowRight size={18} aria-hidden="true" />
+            <div className="exchange-cat want"><small>想换</small>{listing.wantCategoryName}</div>
           </div>
-          <div>
-            <div style={{ fontSize: 13, color: '#64748b' }}>
-              <Share2 size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
-              图节点连通度
-            </div>
-            <div style={{ fontWeight: 600 }}>
-              可给（出边）{listing.outDegree} 条 · 被需（入边）{listing.inDegree} 条
-            </div>
-          </div>
-          <div>
-            <div style={{ fontSize: 13, color: '#64748b' }}>最近更新</div>
-            <div style={{ fontWeight: 600 }}>{listing.updatedAt.replace('T', ' ').replace('Z', '')}</div>
-          </div>
-        </div>
-
-        {!isOnShelf && (
-          <div className="alert alert-warn">
-            <span>该发布单当前处于下架状态，其 CAN_GIVE 匹配边已从图中清空，重新上架后将自动重建。</span>
-          </div>
-        )}
-
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <Link
-            to={`/match?listing=${encodeURIComponent(listing.id)}&size=2`}
-            className="btn btn-primary"
-          >
-            <GitBranch size={15} />
-            <span>查找双人直接互换</span>
-          </Link>
-          <Link
-            to={`/match?listing=${encodeURIComponent(listing.id)}&size=3`}
-            className="btn btn-success"
-          >
-            <GitBranch size={15} />
-            <span>查找三人闭环方案</span>
-          </Link>
-          <Link to="/graph" className="btn btn-secondary">
-            <Network size={15} />
-            <span>在图谱全景中查看</span>
-          </Link>
-          {isOwner && (
-            <Link to="/mine" className="btn btn-secondary">
-              <Package size={15} />
-              <span>去我的发布管理</span>
-            </Link>
+          {listing.description && (
+            <section className="detail-description">
+              <h2>物品描述</h2>
+              <p>{listing.description}</p>
+            </section>
           )}
+          <dl className="detail-facts">
+            <div><dt><User size={15} /> 发布者</dt><dd>{listing.ownerName}</dd></div>
+            <div><dt><Share2 size={15} /> 匹配关系</dt><dd>可给 {listing.outDegree} · 可收 {listing.inDegree}</dd></div>
+            <div><dt>最近更新</dt><dd>{updated}</dd></div>
+          </dl>
+          <div className="detail-actions">
+            {isOnShelf && (
+              <>
+                <Link to={`/match?listing=${encodeURIComponent(listing.id)}&size=3`} className="btn btn-primary">
+                  <GitBranch size={16} /> 查找三人闭环方案
+                </Link>
+                <Link to={`/match?listing=${encodeURIComponent(listing.id)}&size=2`} className="btn btn-secondary">
+                  查找双人直接互换
+                </Link>
+              </>
+            )}
+            <Link to={`/graph?listing=${encodeURIComponent(listing.id)}`} className="btn btn-ghost"><Network size={16} /> 在图谱中查看</Link>
+            {isOwner && <Link to="/mine" className="btn btn-ghost"><Package size={16} /> 管理发布</Link>}
+          </div>
         </div>
       </article>
     </div>

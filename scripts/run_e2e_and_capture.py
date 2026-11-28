@@ -122,11 +122,17 @@ def main() -> None:
             results.append({"id": "E2E-02", "name": "发布单详情页与图连通度展示", "passed": True})
 
             # E2E-03: 三人交换闭环（G6 关系图 + 交接清单 + Cypher 面板）(UI-02)
+            # 先预热一次查询计划编译，确保展示稳定热态 Neo4j 毫秒级耗时
+            with httpx.Client(base_url=BASE_URL, trust_env=False, timeout=10.0) as hc:
+                hc.get("/api/matches", params={"listingId": "L001", "size": 3})
             page.goto(f"{BASE_URL}/match?listing=L001&size=3", wait_until="networkidle")
             page.wait_for_selector('[data-testid="match-graph-canvas"] canvas')
             page.wait_for_selector(".transfer-item")
             assert page.locator(".transfer-item").count() == 3
-            page.hover(".transfer-item >> nth=0")
+            page.click(".transfer-item >> nth=0")
+            if page.locator(".match-query-panel summary").count() > 0:
+                page.click(".match-query-panel summary")
+            page.evaluate("window.scrollTo(0, 0)")
             page.wait_for_timeout(300)
             page.screenshot(path=str(SHOTS_DIR / "02_match_3cycle_desktop.png"), full_page=True)
             results.append({"id": "E2E-03", "name": "三人交换闭环 G6 渲染与清单联动", "passed": True})
@@ -192,6 +198,21 @@ def main() -> None:
             assert "全部通过" in page.content()
             page.screenshot(path=str(SHOTS_DIR / "07_diagnostics_integrity.png"), full_page=True)
             results.append({"id": "E2E-09", "name": "图数据 R1-R7 实时体检与剧本切换台", "passed": True})
+
+            # E2E-10: 扩展图谱场景（panorama）追加样例与全景自适应布局验收
+            page.click('button[aria-label="载入扩展图谱"]')
+            page.wait_for_selector(".alert-success")
+            page.click('a:has-text("查看扩展图谱")')
+            page.wait_for_url("**/graph**")
+            page.wait_for_selector('[data-testid="explorer-graph-canvas"] canvas')
+            page.wait_for_timeout(400)
+            assert "27 条发布" in page.content()
+            page.screenshot(path=str(SHOTS_DIR / "10_graph_panorama_desktop.png"), full_page=False)
+            results.append({"id": "E2E-10", "name": "扩展图谱场景（21学生/27发布）全景分组布局验收", "passed": True})
+
+            # 复位回标准 7 学生 / 9 发布集后再做三视口响应式回归
+            with httpx.Client(base_url=BASE_URL, trust_env=False, timeout=10.0) as hc:
+                hc.post("/api/demo/reset", json={"force": True})
 
             # UI-01 / UI-06 / UI-07: 三种视口响应式溢出、字号行高与键盘可达性检查
             viewports = [

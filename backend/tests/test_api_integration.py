@@ -374,6 +374,18 @@ def test_graph_overview_health_categories_and_demo_scenarios(client: TestClient)
     assert sc2.status_code == 200
     assert len(client.get("/api/matches", params={"listingId": "L001", "size": 2}).json()["cycles"]) == 1
 
+    # 扩展图谱场景（panorama）：在标准集上幂等追加 14 名学生与 18 条发布单，保持 R1-R7 完整
+    client.post("/api/demo/reset", json={"force": True})
+    sc3 = client.post("/api/demo/scenario", json={"scenario": "panorama"})
+    assert sc3.status_code == 200
+    pano_overview = client.get("/api/graph/overview").json()
+    assert pano_overview["stats"]["studentCount"] == 21
+    assert pano_overview["stats"]["listingCount"] == 27
+    assert pano_overview["stats"]["onShelfCount"] == 24
+    assert pano_overview["stats"]["cycle2Count"] >= 2
+    assert pano_overview["stats"]["cycle3Count"] >= 2
+    assert client.get("/api/admin/integrity").json()["ok"] is True
+
     reset_ok = client.post("/api/demo/reset", json={"force": True})
     assert reset_ok.status_code == 200
 

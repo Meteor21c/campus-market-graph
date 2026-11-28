@@ -22,6 +22,7 @@ def utc_now_iso() -> str:
 
 DEFAULT_SCHEMA_PATH = Path(__file__).resolve().parents[3] / "database" / "schema.cypher"
 DEFAULT_SEED_PATH = Path(__file__).resolve().parents[2] / "data" / "demo_seed.json"
+PANORAMA_SEED_PATH = DEFAULT_SEED_PATH.with_name("demo_panorama.json")
 
 
 class ImportService:
@@ -107,6 +108,14 @@ class ImportService:
 
     def apply_scenario(self, scenario: str) -> dict[str, Any]:
         """一键切换到课堂演示所需的标准剧本状态。"""
+        if scenario == "panorama":
+            return {
+                **self.import_demo(seed_path=PANORAMA_SEED_PATH),
+                "scenario": scenario,
+            }
+        if scenario not in {"default", "before_bing", "two_cycle_bonus"}:
+            raise ValidationAppError("不支持的场景标识", detail={"scenario": scenario})
+
         report = self.import_demo(reset=True)
         now = utc_now_iso()
 
@@ -133,9 +142,6 @@ class ImportService:
         elif scenario == "default":
             report["scenario"] = "default"
             report["note"] = "已恢复默认演示数据集：7 名学生、10 个品类、9 条发布单（8 条在架、1 条下架）。"
-        else:
-            raise ValidationAppError("不支持的场景标识", detail={"scenario": scenario})
-
         return report
 
     def check_integrity(self) -> IntegrityReport:

@@ -11,8 +11,10 @@ export const MyListingsPage: React.FC = () => {
   const { user, categories, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const returnPath = searchParams.size ? `/mine?${searchParams}` : '/mine';
 
   const [items, setItems] = useState<ListingView[]>([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -25,9 +27,9 @@ export const MyListingsPage: React.FC = () => {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      navigate(`/auth?next=${encodeURIComponent('/mine')}`, { replace: true });
+      navigate(`/auth?next=${encodeURIComponent(returnPath)}`, { replace: true });
     }
-  }, [authLoading, user, navigate]);
+  }, [authLoading, user, navigate, returnPath]);
 
   useEffect(() => {
     if (user && searchParams.get('create') === '1') {
@@ -43,16 +45,17 @@ export const MyListingsPage: React.FC = () => {
     try {
       const res = await apiClient.getMyListings(1, 50);
       setItems(res.items);
+      setTotal(res.total);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
-        navigate('/auth?next=/mine', { replace: true });
+        navigate(`/auth?next=${encodeURIComponent(returnPath)}`, { replace: true });
         return;
       }
       setError(err instanceof ApiError ? err.message : '加载我的发布失败');
     } finally {
       setLoading(false);
     }
-  }, [user, navigate]);
+  }, [user, navigate, returnPath]);
 
   useEffect(() => {
     if (user) {
@@ -76,12 +79,12 @@ export const MyListingsPage: React.FC = () => {
   }) => {
     if (editing) {
       const updated = await apiClient.updateListing(editing.id, payload);
-      setToast(`已更新【${updated.title}】，同事务重建 CAN_GIVE 关系完成。`);
+      setToast(`已更新【${updated.title}】。`);
       closeModal();
       await loadMine();
     } else {
       const created = await apiClient.createListing(payload);
-      setToast(`已发布【${created.title}】并自动建立可给关系（出边 ${created.outDegree} / 入边 ${created.inDegree}）。`);
+      setToast(`已发布【${created.title}】。`);
       closeModal();
       await loadMine();
     }
@@ -96,8 +99,8 @@ export const MyListingsPage: React.FC = () => {
       setItems((prev) => prev.map((row) => (row.id === updated.id ? updated : row)));
       setToast(
         nextStatus === 'OFF_SHELF'
-          ? `【${updated.title}】已下架，相关 CAN_GIVE 匹配边已全部清除。`
-          : `【${updated.title}】已重新上架，已同步重建出边 ${updated.outDegree} 条、入边 ${updated.inDegree} 条。`,
+          ? `【${updated.title}】已下架。`
+          : `【${updated.title}】已重新上架。`,
       );
     } catch (err) {
       setError(err instanceof ApiError ? err.message : '更新状态失败');
@@ -114,13 +117,16 @@ export const MyListingsPage: React.FC = () => {
     );
   }
 
+  const onShelf = items.filter(item => item.status === 'ON_SHELF').length;
+  const countLabel = total > items.length ? `共 ${total} 件发布` : `${onShelf} 件在架 · ${items.length - onShelf} 件已下架`;
+
   return (
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">我的发布（{user.name}）</h1>
+          <h1 className="page-title">我的发布</h1>
           <p className="page-subtitle">
-            管理你名下的全部闲置（含已下架），每次新增、编辑或上下架都会在 Neo4j 单个写事务内同步更新可给关系。
+            {user.name}{!loading && !error && ` · ${countLabel}`}
           </p>
         </div>
         <button
@@ -156,7 +162,7 @@ export const MyListingsPage: React.FC = () => {
       ) : items.length === 0 ? (
         <div className="card empty-state">
           <h3>你还没有发布任何闲置物品</h3>
-          <p>点击上方「发布闲置」，写明提供的品类和希望换回的品类，即可进入图数据库参与闭环匹配。</p>
+          <p>发布一件闲置，填写你想换回的品类。</p>
           <button type="button" className="btn btn-primary" onClick={() => setShowModal(true)}>
             立即发布第一条闲置
           </button>
@@ -201,7 +207,7 @@ export const MyListingsPage: React.FC = () => {
 
       <div style={{ marginTop: 20 }}>
         <Link to="/match" className="btn btn-ghost btn-sm">
-          去「找交换」验证闭环变化 →
+          查看交换方案 →
         </Link>
       </div>
 

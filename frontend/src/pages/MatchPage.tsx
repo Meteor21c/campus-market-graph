@@ -4,419 +4,335 @@ import {
   AlertTriangle,
   ArrowRight,
   ChevronDown,
-  ChevronUp,
   Code2,
   GitBranch,
   Lightbulb,
+  Package,
   PlusCircle,
   RefreshCw,
+  Repeat2,
 } from 'lucide-react';
 import { apiClient, ApiError } from '../api/client';
 import { MatchGraph } from '../components/MatchGraph';
 import { TransferList } from '../components/TransferList';
 import { useAuth } from '../context/AuthContext';
 import type { ListingView, MatchResponse } from '../types/api';
+import '../match-showcase.css';
+
+const exchangeLabels = { 2: '双人互换', 3: '三人闭环' } as const;
 
 export const MatchPage: React.FC = () => {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
-  const listingIdParam = searchParams.get('listing') || '';
-  const sizeParam: 2 | 3 = searchParams.get('size') === '2' ? 2 : 3;
+  const listingId = searchParams.get('listing') || '';
+  const size: 2 | 3 = searchParams.get('size') === '2' ? 2 : 3;
+  const alternateSize = size === 3 ? 2 : 3;
 
   const [marketItems, setMarketItems] = useState<ListingView[]>([]);
-  const [matchData, setMatchData] = useState<MatchResponse | null>(null);
+  const [marketStatus, setMarketStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [query, setQuery] = useState<{
+    listingId: string;
+    size: 2 | 3;
+    data: MatchResponse | null;
+    error: string | null;
+  } | null>(null);
   const [selectedCycleIdx, setSelectedCycleIdx] = useState(0);
-  const [activeStep, setActiveStep] = useState<number | null>(null);
-  const [showCypher, setShowCypher] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [selectedStep, setSelectedStep] = useState<number | null>(null);
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [revision, setRevision] = useState(0);
 
-  // 加载在架列表供快捷切换起点
   useEffect(() => {
     let active = true;
-    apiClient
-      .getListings({ page: 1, size: 50, sort: 'new' })
-      .then((res) => {
+    setMarketStatus('loading');
+    apiClient.getListings({ page: 1, size: 50, sort: 'new' }).then(
+      (res) => {
         if (!active) return;
         setMarketItems(res.items);
-        if (!listingIdParam && res.items.length > 0) {
-          const defaultItem = res.items.find((x) => x.id === 'L001') || res.items[0];
-          setSearchParams({ listing: defaultItem.id, size: String(sizeParam) }, { replace: true });
-        }
-      })
-      .catch(() => {
-        /* 交由下方主请求展示错误 */
-      });
+        setMarketStatus('ready');
+      },
+      () => {
+        if (active) setMarketStatus('error');
+      },
+    );
     return () => {
       active = false;
     };
-  }, [listingIdParam, sizeParam, setSearchParams]);
-
-  const fetchMatch = (targetId: string, targetSize: 2 | 3) => {
-    if (!targetId) return;
-    setLoading(true);
-    setError(null);
-    setActiveStep(null);
-    setSelectedCycleIdx(0);
-    apiClient
-      .getMatches(targetId, targetSize)
-      .then((res) => setMatchData(res))
-      .catch((err) => {
-        setMatchData(null);
-        setError(err instanceof ApiError ? err.message : '查询交换方案失败，请稍后重试');
-      })
-      .finally(() => setLoading(false));
-  };
+  }, [revision]);
 
   useEffect(() => {
-    if (listingIdParam) {
-      fetchMatch(listingIdParam, sizeParam);
+    if (!listingId && marketItems.length > 0) {
+      const start = marketItems.find((item) => item.id === 'L001') ?? marketItems[0];
+      setSearchParams({ listing: start.id, size: String(size) }, { replace: true });
     }
-  }, [listingIdParam, sizeParam]);
+  }, [listingId, marketItems, setSearchParams, size]);
 
-  const activeCycle = matchData?.cycles[selectedCycleIdx] ?? null;
+  useEffect(() => {
+    if (!listingId) return;
+
+    let active = true;
+    setQuery(null);
+    setSelectedCycleIdx(0);
+    setSelectedStep(null);
+    setHoveredStep(null);
+    apiClient.getMatches(listingId, size).then(
+      (data) => {
+        if (active) setQuery({ listingId, size, data, error: null });
+      },
+      (err: unknown) => {
+        if (!active) return;
+        setQuery({
+          listingId,
+          size,
+          data: null,
+          error: err instanceof ApiError ? err.message : '查询交换方案失败，请重试',
+        });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [listingId, revision, size]);
+
+  const currentQuery = query?.listingId === listingId && query.size === size ? query : null;
+  const matchData = currentQuery?.data;
+  const loading = listingId ? !currentQuery : marketStatus === 'loading' || marketItems.length > 0;
+  const error = currentQuery?.error ?? (!listingId && marketStatus === 'error' ? '无法加载在架物品，请重试' : null);
+  const startListing = matchData?.startListing ?? marketItems.find((item) => item.id === listingId);
+  const activeCycle = matchData?.cycles[selectedCycleIdx];
+  const activeStep = hoveredStep ?? selectedStep;
+
+  function selectStep(step: number) {
+    setSelectedStep((prev) => (prev === step ? null : step));
+  }
+
+  function changeSize(next: 2 | 3) {
+    if (next !== size) setSearchParams({ listing: listingId, size: String(next) });
+  }
 
   return (
-    <div>
-      <div className="page-header">
+    <div className="match-showcase">
+      <div className="page-header match-heading">
         <div>
           <h1 className="page-title">交换闭环方案查询</h1>
-          <p className="page-subtitle">
-            以指定发布单为锚点，由 Neo4j 沿 <code>CAN_GIVE</code> 有向边实时检索闭环，左侧关系图与右侧交接清单同源渲染。
-          </p>
+          <p className="page-subtitle">选择一条发布单，查看可以完成的交换和每件物品的交接去向。</p>
         </div>
         <button
           type="button"
           className="btn btn-secondary btn-sm"
-          onClick={() => fetchMatch(listingIdParam, sizeParam)}
-          disabled={loading || !listingIdParam}
+          onClick={() => setRevision((value) => value + 1)}
+          disabled={loading}
         >
-          <RefreshCw size={14} />
-          <span>刷新匹配</span>
+          <RefreshCw size={15} aria-hidden="true" />
+          刷新匹配
         </button>
       </div>
 
-      {/* 查询控制栏 */}
-      <section className="card card-padded" style={{ marginBottom: 18 }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: 14,
-            alignItems: 'end',
-          }}
-        >
+      <section className="card match-controls" aria-label="匹配条件">
+        <div className="match-fields">
           <div className="field-group">
-            <label htmlFor="match-start-select" className="field-label">
-              选择起点发布单
-            </label>
+            <label htmlFor="match-start-select" className="field-label">起点发布单</label>
             <select
               id="match-start-select"
               className="select"
-              value={listingIdParam}
-              onChange={(e) => setSearchParams({ listing: e.target.value, size: String(sizeParam) })}
+              value={listingId}
+              disabled={!marketItems.length}
+              onChange={(event) => setSearchParams({ listing: event.target.value, size: String(size) })}
             >
+              {!listingId && <option value="">选择在架发布单</option>}
               {marketItems.map((item) => (
-                <option key={item.id} value={item.id}>
-                  [{item.id}] {item.ownerName.split('（')[0]} · {item.title}（{item.offerCategoryName}→
-                  {item.wantCategoryName}）
-                </option>
+                <option key={item.id} value={item.id}>[{item.id}] {item.title}</option>
               ))}
-              {listingIdParam && !marketItems.some((m) => m.id === listingIdParam) && (
-                <option value={listingIdParam}>当前发布单：{listingIdParam}（可能已下架）</option>
+              {listingId && !marketItems.some((item) => item.id === listingId) && (
+                <option value={listingId}>{startListing?.title ?? listingId}</option>
               )}
             </select>
           </div>
 
           <div className="field-group">
-            <span className="field-label">交换人数（闭环长度）</span>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                type="button"
-                className={`btn ${sizeParam === 2 ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setSearchParams({ listing: listingIdParam, size: '2' })}
-                style={{ flex: 1 }}
-              >
-                <GitBranch size={14} />
-                <span>双人互换（2 人）</span>
+            <span id="cycle-size-label" className="field-label">交换方式</span>
+            <div className="match-toggle" role="group" aria-labelledby="cycle-size-label">
+              <button type="button" aria-pressed={size === 2} onClick={() => changeSize(2)}>
+                <Repeat2 size={16} aria-hidden="true" /> 双人互换
               </button>
-              <button
-                type="button"
-                className={`btn ${sizeParam === 3 ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setSearchParams({ listing: listingIdParam, size: '3' })}
-                style={{ flex: 1 }}
-              >
-                <GitBranch size={14} />
-                <span>三人闭环（3 人）</span>
+              <button type="button" aria-pressed={size === 3} onClick={() => changeSize(3)}>
+                <GitBranch size={16} aria-hidden="true" /> 三人闭环
               </button>
             </div>
           </div>
         </div>
 
-        {matchData && (
-          <div
-            style={{
-              marginTop: 14,
-              paddingTop: 14,
-              borderTop: '1px solid #e2e8f0',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 10,
-              flexWrap: 'wrap',
-              fontSize: 14,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <strong>起点：{matchData.startListing.title}</strong>
-              <span className="badge badge-on">提供：{matchData.startListing.offerCategoryName}</span>
-              <ArrowRight size={14} style={{ color: '#64748b' }} />
-              <span className="badge badge-primary">
-                期望：{matchData.startListing.wantCategoryName}
-              </span>
-              <span
-                className={`badge ${
-                  matchData.startListing.status === 'ON_SHELF' ? 'badge-on' : 'badge-off'
-                }`}
-              >
-                {matchData.startListing.status === 'ON_SHELF' ? '在架' : '已下架'}
+        {startListing && (
+          <div className="match-selection">
+            <div className="match-selection-item">
+              <span className="match-selection-icon"><Package size={19} aria-hidden="true" /></span>
+              <div>
+                <Link to={`/listings/${encodeURIComponent(startListing.id)}`}>{startListing.title}</Link>
+                <small>{startListing.ownerName} · {startListing.id}</small>
+              </div>
+            </div>
+            <div className="match-selection-tags">
+              <span className="match-category">提供 <strong>{startListing.offerCategoryName}</strong></span>
+              <ArrowRight size={15} aria-hidden="true" />
+              <span className="match-category match-want">期望 <strong>{startListing.wantCategoryName}</strong></span>
+              <span className={`badge ${startListing.status === 'ON_SHELF' ? 'badge-on' : 'badge-off'}`}>
+                {startListing.status === 'ON_SHELF' ? '在架' : '已下架'}
               </span>
             </div>
-            <span style={{ fontSize: 13, color: '#64748b' }}>
-              Neo4j 查询耗时：<strong>{matchData.queryMeta.elapsedMs} ms</strong>
-            </span>
           </div>
         )}
       </section>
 
       {error && (
         <div className="alert alert-danger" role="alert">
-          <AlertTriangle size={18} />
-          <span>{error}</span>
+          <AlertTriangle size={18} aria-hidden="true" /> <span>{error}</span>
         </div>
       )}
 
       {loading ? (
-        <div className="card empty-state">
-          <p>正在图数据库中检索长度 {sizeParam} 的交换闭环…</p>
-        </div>
+        <div className="card empty-state" role="status"><p>正在查找{exchangeLabels[size]}方案…</p></div>
       ) : matchData?.status === 'OFF_SHELF' ? (
-        <div className="card empty-state">
-          <span className="badge badge-warn">发布状态提示</span>
+        <section className="card empty-state match-empty">
           <h3>{matchData.message}</h3>
-          <p>
-            已下架的发布单其所有 <code>CAN_GIVE</code> 关系均已从图中清除。请先在「我的发布」中重新上架，或选择其他在架物品重新匹配。
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <Link to="/" className="btn btn-primary">
-              返回集市浏览
-            </Link>
-            <Link to="/mine" className="btn btn-secondary">
-              管理我的发布
-            </Link>
+          <div className="match-empty-actions">
+            {user?.id === matchData.startListing.ownerId && (
+              <Link to="/mine" className="btn btn-primary">管理我的发布</Link>
+            )}
+            <Link to="/" className="btn btn-secondary">返回集市</Link>
           </div>
-        </div>
+        </section>
       ) : matchData?.status === 'FOUND' && activeCycle ? (
         <>
-          {matchData.cycles.length > 1 && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                marginBottom: 14,
-                flexWrap: 'wrap',
-              }}
-            >
-              <span style={{ fontSize: 13, color: '#475569', fontWeight: 600 }}>
-                已去重方案（共 {matchData.cycles.length} 个）：
-              </span>
-              {matchData.cycles.map((c, idx) => (
-                <button
-                  key={c.cycleKey}
-                  type="button"
-                  className={`btn btn-sm ${idx === selectedCycleIdx ? 'btn-primary' : 'btn-secondary'}`}
-                  onClick={() => {
-                    setSelectedCycleIdx(idx);
-                    setActiveStep(null);
-                  }}
-                >
-                  方案 {idx + 1}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="match-results-bar">
+            <strong role="status">{matchData.message}</strong>
+            {matchData.cycles.length > 1 && (
+              <div className="match-scheme-picker" role="group" aria-label="选择交换方案">
+                {matchData.cycles.map((cycle, index) => (
+                  <button
+                    key={cycle.cycleKey}
+                    type="button"
+                    className={`btn btn-sm ${index === selectedCycleIdx ? 'btn-primary' : 'btn-secondary'}`}
+                    aria-pressed={index === selectedCycleIdx}
+                    onClick={() => {
+                      setSelectedCycleIdx(index);
+                      setSelectedStep(null);
+                      setHoveredStep(null);
+                    }}
+                  >
+                    方案 {index + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <div className="match-layout">
-            <section className="card card-padded">
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 10,
-                  gap: 8,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <h2 style={{ margin: 0, fontSize: 16 }}>
-                  交换关系闭环图（方案 {selectedCycleIdx + 1} / 共 {matchData.cycles.length} 个）
-                </h2>
-                <span className="badge badge-on">{activeCycle.size} 人闭环成立</span>
-              </div>
+            <section className="card match-graph-panel" aria-labelledby="match-graph-title">
+              <h2 id="match-graph-title">交换关系图</h2>
               <MatchGraph
                 cycle={activeCycle}
                 activeStep={activeStep}
-                onSelectStep={setActiveStep}
+                onSelectStep={selectStep}
+                onHoverStep={setHoveredStep}
               />
             </section>
-
-            <section className="card card-padded">
-              <h2 style={{ margin: '0 0 6px', fontSize: 16 }}>逐步交接清单</h2>
-              <p style={{ margin: '0 0 14px', fontSize: 13, color: '#64748b' }}>
-                严格按有向环顺序生成，每个人交出一件闲置并收获期望品类的物品；悬停任意步骤可在左侧图中高亮对应流向。
-              </p>
+            <section className="card match-transfer-panel" aria-labelledby="match-transfers-title">
+              <div className="match-panel-heading">
+                <h2 id="match-transfers-title">逐步交接清单</h2>
+                <span>{activeCycle.transfers.length} 次交接</span>
+              </div>
               <TransferList
                 transfers={activeCycle.transfers}
                 activeStep={activeStep}
-                onSelectStep={setActiveStep}
+                selectedStep={selectedStep}
+                onSelectStep={selectStep}
+                onHoverStep={setHoveredStep}
               />
-              <div className="alert alert-info" style={{ marginTop: 14, marginBottom: 0 }}>
-                <span>
-                  说明：方案为基于当前图状态的实时可行建议，系统不锁定库存或预留物品，请参与同学在线下协商确认后按序交接。
-                </span>
-              </div>
             </section>
           </div>
         </>
-      ) : matchData ? (
-        <section className="card card-padded">
-          <div className="empty-state" style={{ paddingBottom: 18 }}>
-            <span className="badge badge-warn">暂无闭环</span>
+      ) : matchData?.status === 'EMPTY' ? (
+        <section className="card match-empty">
+          <div className="empty-state">
             <h3>{matchData.message}</h3>
-            <p>
-              当前图中从【{matchData.startListing.title}】出发尚未形成长度为 {sizeParam}{' '}
-              的有向闭环。你可以尝试切换为{sizeParam === 3 ? '双人互换' : '三人闭环'}
-              ，或查看下方由图邻接分析生成的「闭环缺口提示」。
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() =>
-                  setSearchParams({
-                    listing: listingIdParam,
-                    size: sizeParam === 3 ? '2' : '3',
-                  })
-                }
-              >
-                切换查{sizeParam === 3 ? '双人互换' : '三人闭环'}
+            <div className="match-empty-actions">
+              <button type="button" className="btn btn-secondary" onClick={() => changeSize(alternateSize)}>
+                查找{exchangeLabels[alternateSize]}
               </button>
-              <Link to="/" className="btn btn-secondary">
-                返回集市
-              </Link>
+              <Link to="/" className="btn btn-ghost">返回集市</Link>
             </div>
           </div>
 
           {matchData.gapHints.length > 0 && (
-            <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 18 }}>
-              <h3
-                style={{
-                  margin: '0 0 12px',
-                  fontSize: 15,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  color: '#92400e',
-                }}
-              >
-                <Lightbulb size={17} />
-                <span>闭环缺口提示（基于图 1 跳邻接链分析）</span>
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {matchData.gapHints.map((hint, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: 14,
-                      borderRadius: 10,
-                      background: '#fffbeb',
-                      border: '1px solid #fde68a',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 12,
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <div style={{ flex: 1, minWidth: 220 }}>
-                      <div style={{ marginBottom: 4 }}>
-                        <span className="badge badge-warn">
-                          补齐 {hint.targetSize} 人闭环所需：提供 {hint.missingOfferCategoryName} → 期望{' '}
-                          {hint.missingWantCategoryName}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 14, color: '#78350f' }}>{hint.description}</div>
-                    </div>
-                    <Link
-                      to={
-                        user
-                          ? `/mine?create=1&offer=${hint.missingOfferCategory}&want=${hint.missingWantCategory}`
-                          : `/auth?next=${encodeURIComponent(
-                              `/mine?create=1&offer=${hint.missingOfferCategory}&want=${hint.missingWantCategory}`,
-                            )}`
-                      }
-                      className="btn btn-warning btn-sm"
+            <div className="match-gap">
+              <h2><Lightbulb size={19} aria-hidden="true" /> 闭环缺口提示</h2>
+              <div className="match-gap-grid">
+                {matchData.gapHints.map((hint) => {
+                  const prefill = `/mine?create=1&offer=${encodeURIComponent(hint.missingOfferCategory)}&want=${encodeURIComponent(hint.missingWantCategory)}`;
+                  return (
+                    <article
+                      key={`${hint.targetSize}:${hint.missingOfferCategory}:${hint.missingWantCategory}:${hint.existingPartnerListingId ?? ''}`}
+                      className="match-gap-card"
                     >
-                      <PlusCircle size={14} />
-                      <span>发布此互补闲置</span>
-                    </Link>
-                  </div>
-                ))}
+                      <h3>{hint.targetSize === 3 ? '三人闭环还缺一条发布' : '双人互换所需的发布'}</h3>
+                      {hint.existingPartnerListingId && (
+                        <Link
+                          className="match-gap-partner"
+                          to={`/listings/${encodeURIComponent(hint.existingPartnerListingId)}`}
+                        >
+                          可衔接 {hint.existingPartnerName} · {hint.existingPartnerItem}
+                        </Link>
+                      )}
+                      <div className="match-gap-categories">
+                        <div><span>提供</span><strong>{hint.missingOfferCategoryName}</strong></div>
+                        <ArrowRight size={17} aria-hidden="true" />
+                        <div><span>期望</span><strong>{hint.missingWantCategoryName}</strong></div>
+                      </div>
+                      <Link
+                        to={user ? prefill : `/auth?next=${encodeURIComponent(prefill)}`}
+                        className="btn btn-secondary btn-sm"
+                      >
+                        <PlusCircle size={15} aria-hidden="true" /> 发布此互补闲置
+                      </Link>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           )}
+        </section>
+      ) : !error ? (
+        <section className="card empty-state match-empty">
+          <h3>暂无在架发布</h3>
+          <Link to={user ? '/mine?create=1' : '/auth?next=%2Fmine%3Fcreate%3D1'} className="btn btn-primary">
+            发布闲置
+          </Link>
         </section>
       ) : null}
 
-      {/* 可折叠的 Cypher 透明查询面板 */}
-      {matchData && (
-        <section className="card card-padded" style={{ marginTop: 18 }}>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            style={{ width: '100%', justifyContent: 'space-between', padding: '2px 0' }}
-            onClick={() => setShowCypher((v) => !v)}
-          >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
-              <Code2 size={16} />
-              <span>Cypher 参数化查询透视（真实 Neo4j 执行详情）</span>
-            </span>
-            {showCypher ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-          </button>
-
-          {showCypher && (
-            <div style={{ marginTop: 10 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  gap: 12,
-                  flexWrap: 'wrap',
-                  fontSize: 13,
-                  color: '#475569',
-                }}
-              >
-                <span>
-                  参数：<code>{JSON.stringify(matchData.queryMeta.params)}</code>
-                </span>
-                <span>原始候选路径：{matchData.queryMeta.rawPaths} 条</span>
-                <span>规范去重后方案：{matchData.queryMeta.uniqueCycles} 个</span>
-                <span>数据库执行耗时：{matchData.queryMeta.elapsedMs} ms</span>
+      {matchData && matchData.status !== 'OFF_SHELF' && (
+        <details className="card match-query-panel">
+          <summary>
+            <span><Code2 size={18} aria-hidden="true" /> Cypher 查询详情</span>
+            <ChevronDown size={17} aria-hidden="true" />
+          </summary>
+          <div className="match-query-content">
+            <dl className="match-query-stats">
+              <div><dt>候选路径</dt><dd>{matchData.queryMeta.rawPaths}</dd></div>
+              <div><dt>去重后方案</dt><dd>{matchData.queryMeta.uniqueCycles}</dd></div>
+              <div><dt>匹配耗时</dt><dd>{matchData.queryMeta.elapsedMs} <small>ms</small></dd></div>
+            </dl>
+            <div className="match-query-code">
+              <div>
+                <h3>查询语句</h3>
+                <pre tabIndex={0} aria-label="Cypher 查询语句"><code>{matchData.queryMeta.cypher}</code></pre>
               </div>
-              <pre className="code-block">{matchData.queryMeta.cypher}</pre>
+              <div>
+                <h3>参数</h3>
+                <pre tabIndex={0} aria-label="Cypher 查询参数"><code>{JSON.stringify(matchData.queryMeta.params, null, 2)}</code></pre>
+              </div>
             </div>
-          )}
-        </section>
+          </div>
+        </details>
       )}
     </div>
   );

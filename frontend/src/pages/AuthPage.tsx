@@ -22,13 +22,11 @@ export const AuthPage: React.FC = () => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setInfo(null);
 
     if (!studentNo.trim()) {
       setError('请输入学号');
@@ -62,7 +60,6 @@ export const AuthPage: React.FC = () => {
 
   const quickLogin = async (demoNo: string) => {
     setError(null);
-    setInfo(null);
     setSubmitting(true);
     try {
       await login(demoNo, 'password123');
@@ -75,8 +72,9 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: 480, margin: '12px auto' }}>
-      <div className="card card-padded">
+    <div className="auth-layout">
+      <div className="card card-padded auth-card">
+        <h1 className="page-title">{mode === 'login' ? '登录校园集市' : '创建账号'}</h1>
         <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
           <button
             type="button"
@@ -109,12 +107,6 @@ export const AuthPage: React.FC = () => {
             <span>{error}</span>
           </div>
         )}
-        {info && (
-          <div className="alert alert-success" role="status">
-            <span>{info}</span>
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="field-group">
             <label htmlFor="auth-no" className="field-label">
@@ -168,7 +160,7 @@ export const AuthPage: React.FC = () => {
         </form>
       </div>
 
-      <section className="card card-padded" style={{ marginTop: 16 }}>
+      <section className="card card-padded auth-card">
         <div
           style={{
             display: 'flex',
@@ -176,26 +168,25 @@ export const AuthPage: React.FC = () => {
             gap: 6,
             fontWeight: 600,
             marginBottom: 8,
-            color: '#1e40af',
+            color: 'var(--primary)',
           }}
         >
           <Sparkles size={15} />
-          <span>课堂演示账号一键登录（默认口令：password123）</span>
+          <span>答辩演示账号</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {DEMO_ACCOUNTS.map((acc) => (
             <button
               key={acc.studentNo}
               type="button"
-              className="btn btn-secondary btn-sm"
-              style={{ justifyContent: 'space-between', width: '100%' }}
+              className="btn btn-secondary demo-account"
               disabled={submitting}
               onClick={() => quickLogin(acc.studentNo)}
             >
               <span>
                 <strong>{acc.label}</strong>（{acc.studentNo}）
               </span>
-              <span style={{ color: '#64748b', fontSize: 12 }}>{acc.note}</span>
+              <small>{acc.note}</small>
             </button>
           ))}
         </div>

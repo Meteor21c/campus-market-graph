@@ -81,7 +81,7 @@ app/core/config.py                   26      0   100%
 app/core/errors.py                   30      3    90%   27, 42, 57
 app/core/lock.py                     44      0   100%
 app/core/security.py                 28      0   100%
-app/main.py                          80     10    88%   145-155
+app/main.py                          81     10    88%   146-156
 app/models/__init__.py                0      0   100%
 app/models/schemas.py               149      1    99%   30
 app/repositories/__init__.py          0      0   100%
@@ -91,9 +91,9 @@ app/scripts/check_integrity.py       19     19     0%   7-32
 app/scripts/import_demo.py           25     25     0%   8-49
 app/services/__init__.py              0      0   100%
 app/services/auth_service.py         56      1    98%   86
-app/services/import_service.py       98      4    96%   133-137
+app/services/import_service.py      102      4    96%   117, 142-144
 app/services/listing_service.py     120     20    83%   88, 95, 100, 130-148, 155, 200, 229, 231, 247, 251, 255
 app/services/match_service.py       125      6    95%   61, 152, 231, 234, 261, 264
 ---------------------------------------------------------------
-TOTAL                              1088    116    89%
-============================= 57 passed in 20.01s ==============================
+TOTAL                              1093    116    89%
+============================= 57 passed in 18.26s ==============================

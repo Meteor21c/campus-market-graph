@@ -18,6 +18,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const navigate = useNavigate();
   const location = useLocation();
 
+  React.useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   const handleLogout = async () => {
     await logout();
     if (location.pathname === '/mine') {
@@ -34,7 +38,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Repeat2 size={19} />
             </span>
             <span>校园集市</span>
-            <span className="brand-sub">· 图数据库交换匹配系统</span>
           </Link>
 
           <nav className="nav-links" aria-label="主导航">
@@ -100,7 +103,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <main className="main-content">{children}</main>
 
       <footer className="app-footer">
-        校园集市 · 电子科技大学《数据库新技术实验》课程项目 · 基于 Neo4j 图数据库与 Cypher 闭环匹配
+        校园集市 · 电子科技大学《数据库新技术实验》
       </footer>
     </div>
   );

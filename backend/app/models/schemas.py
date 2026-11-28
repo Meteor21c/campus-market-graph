@@ -198,4 +198,4 @@ class DemoResetRequest(BaseModel):
 
 
 class DemoScenarioRequest(BaseModel):
-    scenario: Literal["default", "before_bing", "two_cycle_bonus"]
+    scenario: Literal["default", "before_bing", "two_cycle_bonus", "panorama"]

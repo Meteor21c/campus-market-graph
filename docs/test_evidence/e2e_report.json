@@ -1,6 +1,6 @@
 {
-  "e2eTotal": 9,
-  "e2ePassed": 9,
+  "e2eTotal": 10,
+  "e2ePassed": 10,
   "e2eCases": [
     {
       "id": "E2E-01",
@@ -46,6 +46,11 @@
       "id": "E2E-09",
       "name": "图数据 R1-R7 实时体检与剧本切换台",
       "passed": true
+    },
+    {
+      "id": "E2E-10",
+      "name": "扩展图谱场景（21学生/27发布）全景分组布局验收",
+      "passed": true
     }
   ],
   "uiChecks": {
@@ -54,35 +59,35 @@
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/listings/L001": {
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/match?listing=L001&size=3": {
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/graph": {
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/diagnostics": {
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       }
     },
@@ -91,35 +96,35 @@
         "scrollWidth": 768,
         "innerWidth": 768,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/listings/L001": {
         "scrollWidth": 768,
         "innerWidth": 768,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/match?listing=L001&size=3": {
         "scrollWidth": 768,
         "innerWidth": 768,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/graph": {
         "scrollWidth": 768,
         "innerWidth": 768,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/diagnostics": {
         "scrollWidth": 768,
         "innerWidth": 768,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       }
     },
@@ -128,35 +133,35 @@
         "scrollWidth": 375,
         "innerWidth": 375,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/listings/L001": {
         "scrollWidth": 375,
         "innerWidth": 375,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/match?listing=L001&size=3": {
         "scrollWidth": 375,
         "innerWidth": 375,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/graph": {
         "scrollWidth": 375,
         "innerWidth": 375,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       },
       "/diagnostics": {
         "scrollWidth": 375,
         "innerWidth": 375,
         "noOverflow": true,
-        "fontSize": 14,
+        "fontSize": 15,
         "lineHeight": 1.6
       }
     },
@@ -178,6 +183,7 @@
     "06_my_listings_desktop.png",
     "07_diagnostics_integrity.png",
     "08_market_mobile_375.png",
-    "09_match_mobile_375.png"
+    "09_match_mobile_375.png",
+    "10_graph_panorama_desktop.png"
   ]
 }
