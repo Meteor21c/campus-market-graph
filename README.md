@@ -113,6 +113,34 @@ docker compose up -d --build
 ```bash
 cd backend
 pytest -v --cov=app --cov-report=term-missing
-ruff check app
+ruff check app tests
 mypy app
 ```
+
+### 实测验收结果摘要
+
+| 验证维度 | 覆盖范围 | 实测结果 | 证据文件 |
+| --- | --- | --- | --- |
+| 单元测试 & 集成/可靠性测试 | 28 单测 + 25 组接口集成 + 4 组并发/回滚 | **57/57 通过，语句覆盖率 89%** | [pytest_report.txt](docs/test_evidence/pytest_report.txt) |
+| Neo4j 持久化 & 断连恢复 | RT-04 重启计数校验 / RT-05 停库 503 自动恢复 | **全部通过（恢复 1.65s）** | [persistence_and_503.json](docs/test_evidence/persistence_and_503.json) |
+| 图数据完整性 | R1–R7 规则核查 + 5 项全局唯一约束 | **异常计数全为 0** | [graph_integrity.json](docs/test_evidence/graph_integrity.json) |
+| 并发性能压测 | PT-01～PT-06（最高 509 单 / 14,031 边） | **列表/双人/三人 P95 ≈ 103–105ms，0% 错** | [perf_benchmark.json](docs/test_evidence/perf_benchmark.json) |
+| 浏览器端到端 & 响应式 | 9 组 Playwright 流程（Chrome & Edge，1440/768/375px） | **9/9 通过，零横向溢出** | [e2e_report.json](docs/test_evidence/e2e_report.json) |
+
+## 系统实机截图
+
+### 集市浏览与实时图指标
+![集市列表](docs/screenshots/01_market_desktop.png)
+
+### 三人交换闭环（AntV G6 有向环 + 交接清单双向高亮 + Cypher 参数化透视）
+![三人交换闭环](docs/screenshots/02_match_3cycle_desktop.png)
+
+### Neo4j 校园交换图谱全景
+![图谱全景](docs/screenshots/05_graph_explorer_desktop.png)
+
+### 图数据 R1–R7 实时体检与课堂演示剧本控制台
+![图数据体检](docs/screenshots/07_diagnostics_integrity.png)
+
+### 并发性能基准实测对比
+![性能基准](docs/diagrams/fig_perf_benchmark.png)
+
