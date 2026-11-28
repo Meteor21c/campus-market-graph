@@ -1,0 +1,62 @@
+{
+  "rt04_persistence": {
+    "passed": true,
+    "countsBeforeRestart": {
+      "students": 7,
+      "categories": 10,
+      "listings": 9,
+      "onShelfListings": 8,
+      "offShelfListings": 1,
+      "postsEdges": 9,
+      "canGiveEdges": 6
+    },
+    "countsAfterRestart": {
+      "students": 7,
+      "categories": 10,
+      "listings": 9,
+      "onShelfListings": 8,
+      "offShelfListings": 1,
+      "postsEdges": 9,
+      "canGiveEdges": 6
+    },
+    "restartRecoverySeconds": 1.65
+  },
+  "rt05_disconnect_and_recovery": {
+    "passed": true,
+    "healthDuringOutage": {
+      "status": 503,
+      "body": {
+        "code": "GRAPH_UNAVAILABLE",
+        "message": "服务繁忙，请稍后重试",
+        "detail": null
+      }
+    },
+    "matchDuringOutage": {
+      "status": 503,
+      "body": {
+        "code": "GRAPH_UNAVAILABLE",
+        "message": "服务繁忙，请稍后重试",
+        "detail": null
+      }
+    },
+    "healthAfterRecovery": {
+      "status": 200,
+      "neo4j": {
+        "connected": true,
+        "version": "2026.10.2",
+        "edition": "community",
+        "latencyMs": 1334.8,
+        "counts": {
+          "students": 7,
+          "listings": 9,
+          "onShelfListings": 8,
+          "canGiveEdges": 6
+        }
+      }
+    }
+  },
+  "neo4jCommands": {
+    "stop": "Stopping Neo4j............. stopped.",
+    "start": "Directories in use:\nhome:         /opt/homebrew/Cellar/neo4j/2026.10.2/libexec\nconfig:       /opt/homebrew/Cellar/neo4j/2026.10.2/libexec/conf\nlogs:         /opt/homebrew/var/log/neo4j\nplugins:      /opt/homebrew/Cellar/neo4j/2026.10.2/libexec/plugins\nimport:       /opt/homebrew/Cellar/neo4j/2026.10.2/libexec/import\ndata:         /opt/homebrew/var/neo4j/data\ncertificates: /opt/homebrew/Cellar/neo4j/2026.10.2/libexec/certificates\nlicenses:     /opt/homebrew/Cellar/neo4j/2026.10.2/libexec/licenses\nrun:          /opt/homebrew/Cellar/neo4j/2026.10.2/libexec/run\nStarting Neo4j.\nStarted neo4j (pid:61745). It is available at http://localhost:7474\nThere may be a short delay until the server is ready."
+  }
+}

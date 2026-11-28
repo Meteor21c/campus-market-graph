@@ -1,0 +1,77 @@
+{
+  "scaleDatasetCounts": {
+    "students": 127,
+    "categories": 10,
+    "listings": 509,
+    "onShelfListings": 373,
+    "offShelfListings": 136,
+    "postsEdges": 509,
+    "canGiveEdges": 14031
+  },
+  "mediumDatasetCounts": {
+    "students": 47,
+    "categories": 10,
+    "listings": 84,
+    "onShelfListings": 64,
+    "offShelfListings": 20,
+    "postsEdges": 84,
+    "canGiveEdges": 412
+  },
+  "PT-01_market_list_20c": {
+    "totalRequests": 200,
+    "success": 200,
+    "errors": 0,
+    "errorRate": 0.0,
+    "p50Ms": 68.11,
+    "p95Ms": 103.14,
+    "p99Ms": 114.75,
+    "avgMs": 70.48,
+    "qps": 274.2
+  },
+  "PT-02_match_2cycle_20c": {
+    "totalRequests": 200,
+    "success": 200,
+    "errors": 0,
+    "errorRate": 0.0,
+    "p50Ms": 74.74,
+    "p95Ms": 105.44,
+    "p99Ms": 117.84,
+    "avgMs": 75.83,
+    "qps": 254.1
+  },
+  "PT-03_match_3cycle_20c": {
+    "totalRequests": 120,
+    "success": 120,
+    "errors": 0,
+    "errorRate": 0.0,
+    "p50Ms": 80.82,
+    "p95Ms": 105.07,
+    "p99Ms": 116.82,
+    "avgMs": 78.81,
+    "qps": 241.1
+  },
+  "PT-04_concurrent_publish_10c": {
+    "totalRequests": 40,
+    "success": 40,
+    "errors": 0,
+    "errorRate": 0.0,
+    "p50Ms": 77.98,
+    "p95Ms": 207.44,
+    "p99Ms": 228.99,
+    "avgMs": 92.09,
+    "qps": 99.0
+  },
+  "PT-05_mixed_read20_write5": {
+    "totalRequests": 125,
+    "success": 125,
+    "errors": 0,
+    "errorRate": 0.0,
+    "p50Ms": 96.22,
+    "p95Ms": 160.1,
+    "p99Ms": 166.2,
+    "avgMs": 100.77,
+    "qps": 236.9
+  },
+  "PT-06_cold_start_ms": 2813.38,
+  "postLoadIntegrityOk": true
+}

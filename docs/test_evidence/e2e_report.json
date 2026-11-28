@@ -1,0 +1,183 @@
+{
+  "e2eTotal": 9,
+  "e2ePassed": 9,
+  "e2eCases": [
+    {
+      "id": "E2E-01",
+      "name": "集市浏览、空态提示与筛选复位",
+      "passed": true
+    },
+    {
+      "id": "E2E-02",
+      "name": "发布单详情页与图连通度展示",
+      "passed": true
+    },
+    {
+      "id": "E2E-03",
+      "name": "三人交换闭环 G6 渲染与清单联动",
+      "passed": true
+    },
+    {
+      "id": "E2E-04",
+      "name": "双人直接互换 G6 渲染与交接清单",
+      "passed": true
+    },
+    {
+      "id": "E2E-05",
+      "name": "Neo4j 全图谱交互浏览与节点检查器",
+      "passed": true
+    },
+    {
+      "id": "E2E-06",
+      "name": "未登录拦截跳转与演示账号登录后返回",
+      "passed": true
+    },
+    {
+      "id": "E2E-07",
+      "name": "表单校验字段级提示且不清空已填内容",
+      "passed": true
+    },
+    {
+      "id": "E2E-08",
+      "name": "完整演示主线：下架闭环消失+缺口提示→重新上架闭环恢复",
+      "passed": true
+    },
+    {
+      "id": "E2E-09",
+      "name": "图数据 R1-R7 实时体检与剧本切换台",
+      "passed": true
+    }
+  ],
+  "uiChecks": {
+    "desktop_1440": {
+      "/": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/listings/L001": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/match?listing=L001&size=3": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/graph": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/diagnostics": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      }
+    },
+    "tablet_768": {
+      "/": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/listings/L001": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/match?listing=L001&size=3": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/graph": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/diagnostics": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      }
+    },
+    "mobile_375": {
+      "/": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/listings/L001": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/match?listing=L001&size=3": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/graph": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      },
+      "/diagnostics": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "noOverflow": true,
+        "fontSize": 14,
+        "lineHeight": 1.6
+      }
+    },
+    "keyboardTabFocusTags": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "screenshots": [
+    "01_market_desktop.png",
+    "02_match_3cycle_desktop.png",
+    "03_match_2cycle_desktop.png",
+    "04_match_gap_hint.png",
+    "05_graph_explorer_desktop.png",
+    "06_my_listings_desktop.png",
+    "07_diagnostics_integrity.png",
+    "08_market_mobile_375.png",
+    "09_match_mobile_375.png"
+  ]
+}

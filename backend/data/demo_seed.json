@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "dataset": "campus-market-demo-v1",
+    "description": "校园集市标准演示数据集：10个收敛品类、7名演示学生、9条发布单（8条在架、1条下架），涵盖三人交换闭环（甲-丙-乙）、双人直接互换（丁-戊）、开放单向链（庚-己）、孤立在架项与下架联动场景。",
+    "defaultPassword": "password123"
+  },
+  "categories": [
+    {
+      "code": "ELEC",
+      "name": "电子设备",
+      "examples": "路由器、耳机、音箱、小电器",
+      "enabled": true,
+      "sortOrder": 1
+    },
+    {
+      "code": "BOOK",
+      "name": "图书教材",
+      "examples": "教材、工具书、考研与四六级资料",
+      "enabled": true,
+      "sortOrder": 2
+    },
+    {
+      "code": "STUDY",
+      "name": "学习用品",
+      "examples": "计算器、文具、绘图工具、笔记本",
+      "enabled": true,
+      "sortOrder": 3
+    },
+    {
+      "code": "LIFE",
+      "name": "生活用品",
+      "examples": "台灯、收纳盒、水杯、雨伞",
+      "enabled": true,
+      "sortOrder": 4
+    },
+    {
+      "code": "SPORT",
+      "name": "文体用品",
+      "examples": "羽毛球拍、跳绳、篮球、护具",
+      "enabled": true,
+      "sortOrder": 5
+    },
+    {
+      "code": "DIGI",
+      "name": "数码配件",
+      "examples": "机械键盘、鼠标、充电宝、支架、数据线",
+      "enabled": true,
+      "sortOrder": 6
+    },
+    {
+      "code": "CLOTH",
+      "name": "服饰箱包",
+      "examples": "双肩背包、外套、运动帽、行李箱",
+      "enabled": true,
+      "sortOrder": 7
+    },
+    {
+      "code": "TOOL",
+      "name": "工具五金",
+      "examples": "螺丝刀套装、万用表、便携小工具",
+      "enabled": true,
+      "sortOrder": 8
+    },
+    {
+      "code": "DORM",
+      "name": "宿舍家具",
+      "examples": "折叠小书桌、置物架、人体工学椅垫",
+      "enabled": true,
+      "sortOrder": 9
+    },
+    {
+      "code": "OTHER",
+      "name": "其他",
+      "examples": "不便归类但仍可流转的闲置物品",
+      "enabled": true,
+      "sortOrder": 10
+    }
+  ],
+  "students": [
+    {
+      "id": "stu-01",
+      "studentNo": "20260101",
+      "name": "甲同学（林晨）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:00:00Z"
+    },
+    {
+      "id": "stu-02",
+      "studentNo": "20260102",
+      "name": "乙同学（陈宇）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:05:00Z"
+    },
+    {
+      "id": "stu-03",
+      "studentNo": "20260103",
+      "name": "丙同学（周宁）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:10:00Z"
+    },
+    {
+      "id": "stu-04",
+      "studentNo": "20260104",
+      "name": "丁同学（苏晴）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:15:00Z"
+    },
+    {
+      "id": "stu-05",
+      "studentNo": "20260105",
+      "name": "戊同学（赵明）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:20:00Z"
+    },
+    {
+      "id": "stu-06",
+      "studentNo": "20260106",
+      "name": "己同学（吴昊）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:25:00Z"
+    },
+    {
+      "id": "stu-07",
+      "studentNo": "20260107",
+      "name": "庚同学（郑雪）",
+      "password": "password123",
+      "createdAt": "2026-11-20T09:30:00Z"
+    }
+  ],
+  "listings": [
+    {
+      "id": "L001",
+      "ownerId": "stu-01",
+      "title": "卡西欧科学计算器 fx-991CN X",
+      "description": "九成新，大一微积分与概率论考试用过两次，太阳能与纽扣电池双供电，按键灵敏无磨损，附带原装防护滑盖。",
+      "offerCategory": "STUDY",
+      "wantCategory": "ELEC",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-21T10:00:00Z",
+      "updatedAt": "2026-11-21T10:00:00Z"
+    },
+    {
+      "id": "L002",
+      "ownerId": "stu-02",
+      "title": "TP-Link 双频千兆无线路由器",
+      "description": "宿舍升级光纤后闲置，支持 Wi-Fi 6 双频并发，穿墙稳定不掉线，附带原装电源适配器及 2 米六类千兆网线。",
+      "offerCategory": "ELEC",
+      "wantCategory": "BOOK",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-21T10:15:00Z",
+      "updatedAt": "2026-11-21T10:15:00Z"
+    },
+    {
+      "id": "L003",
+      "ownerId": "stu-03",
+      "title": "大学英语与《数据库系统概念》教材套装",
+      "description": "九五成新，含经典数据库教材与英语核心词汇手册，仅目录与前两章有少量铅笔标注，书脊完好无缺页。",
+      "offerCategory": "BOOK",
+      "wantCategory": "STUDY",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-21T10:30:00Z",
+      "updatedAt": "2026-11-21T10:30:00Z"
+    },
+    {
+      "id": "L004",
+      "ownerId": "stu-04",
+      "title": "87键红轴热插拔机械键盘",
+      "description": "宿舍自用半年，轻音线性红轴不打扰室友，PBT 双色注塑键帽无打油，支持 Type-C 键线分离与多档背光。",
+      "offerCategory": "DIGI",
+      "wantCategory": "LIFE",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-22T14:00:00Z",
+      "updatedAt": "2026-11-22T14:00:00Z"
+    },
+    {
+      "id": "L005",
+      "ownerId": "stu-05",
+      "title": "米家国AA级护眼LED折叠台灯",
+      "description": "无频闪无蓝光危害，支持色温与亮度无极调节，底座稳固可多角度折叠，适合宿舍书桌夜间学习。",
+      "offerCategory": "LIFE",
+      "wantCategory": "DIGI",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-22T14:20:00Z",
+      "updatedAt": "2026-11-22T14:20:00Z"
+    },
+    {
+      "id": "L006",
+      "ownerId": "stu-06",
+      "title": "尤尼克斯全碳素羽毛球拍（一对装）",
+      "description": "轻量化进攻拍框，已穿 24 磅耐打线，附带双支装防震拍包与半筒训练用鹅毛球，手胶已换新。",
+      "offerCategory": "SPORT",
+      "wantCategory": "CLOTH",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-23T09:10:00Z",
+      "updatedAt": "2026-11-23T09:10:00Z"
+    },
+    {
+      "id": "L007",
+      "ownerId": "stu-07",
+      "title": "24合1精修磁吸螺丝刀五金套装",
+      "description": "S2 合金钢批头齐全，适合笔记本清灰、装机加内存及日常宿舍家具拧紧，磨砂铝合金按压收纳盒。",
+      "offerCategory": "TOOL",
+      "wantCategory": "SPORT",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-23T11:30:00Z",
+      "updatedAt": "2026-11-23T11:30:00Z"
+    },
+    {
+      "id": "L008",
+      "ownerId": "stu-01",
+      "title": "床上便携折叠小书桌（带平板卡槽）",
+      "description": "60×40cm 加宽防水桌面，带平板凹槽与水杯槽，铝合金折叠桌腿带防滑硅胶套，收纳进床缝不占地。",
+      "offerCategory": "DORM",
+      "wantCategory": "OTHER",
+      "status": "ON_SHELF",
+      "createdAt": "2026-11-24T16:00:00Z",
+      "updatedAt": "2026-11-24T16:00:00Z"
+    },
+    {
+      "id": "L009",
+      "ownerId": "stu-02",
+      "title": "主动降噪头戴式蓝牙耳机",
+      "description": "35dB 混合主动降噪，续航 30 小时，耳罩柔软适合图书馆长时间自习（当前暂下架，重新上架后可与学习用品类发布直接形成双人互换）。",
+      "offerCategory": "ELEC",
+      "wantCategory": "STUDY",
+      "status": "OFF_SHELF",
+      "createdAt": "2026-11-24T18:30:00Z",
+      "updatedAt": "2026-11-24T18:30:00Z"
+    }
+  ]
+}

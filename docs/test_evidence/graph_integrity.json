@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "checkedAt": "2026-11-28T08:41:07Z",
+  "counts": {
+    "students": 7,
+    "categories": 10,
+    "listings": 9,
+    "onShelfListings": 8,
+    "offShelfListings": 1,
+    "postsEdges": 9,
+    "canGiveEdges": 6
+  },
+  "rules": [
+    {
+      "ruleId": "R1",
+      "name": "发布单归属唯一（每条发布单恰有 1 条 POSTS 入边）",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    },
+    {
+      "ruleId": "R2",
+      "name": "可给关系两端均为在架状态（无下架幽灵边）",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    },
+    {
+      "ruleId": "R3",
+      "name": "可给关系方向与品类匹配一致（a.offerCategory = b.wantCategory 且 a ≠ b）",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    },
+    {
+      "ruleId": "R4",
+      "name": "同一对发布单之间无重复 CAN_GIVE 边",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    },
+    {
+      "ruleId": "R5",
+      "name": "在架发布单的 CAN_GIVE 出边完整无遗漏",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    },
+    {
+      "ruleId": "R6",
+      "name": "发布单提供品类与期望品类互异",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    },
+    {
+      "ruleId": "R7",
+      "name": "数据库核心唯一性约束就绪（Student/Listing/Category）",
+      "passed": true,
+      "violationCount": 0,
+      "samples": []
+    }
+  ],
+  "constraints": [
+    "category_code_unique",
+    "listing_id_unique",
+    "session_token_unique",
+    "student_id_unique",
+    "student_no_unique"
+  ]
+}

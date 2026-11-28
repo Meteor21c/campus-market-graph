@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-7.4.4, pluggy-1.7.0 -- /opt/anaconda3/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/meteor/作业/2026下半学期/数据库新技术实验课程/campus-market/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.2.0
+collecting ... collected 57 items
+
+tests/test_api_integration.py::test_ft_01_01_register_and_login PASSED   [  1%]
+tests/test_api_integration.py::test_ft_01_02_duplicate_student_no_conflict PASSED [  3%]
+tests/test_api_integration.py::test_ft_01_03_short_password_rejected PASSED [  5%]
+tests/test_api_integration.py::test_ft_01_04_login_wrong_password PASSED [  7%]
+tests/test_api_integration.py::test_ft_01_05_logout_revokes_session PASSED [  8%]
+tests/test_api_integration.py::test_security_forged_cookie_rejected PASSED [ 10%]
+tests/test_api_integration.py::test_ft_02_01_create_listing_visible_in_market PASSED [ 12%]
+tests/test_api_integration.py::test_ft_02_02_create_same_categories_422 PASSED [ 14%]
+tests/test_api_integration.py::test_ft_02_03_edit_others_listing_403 PASSED [ 15%]
+tests/test_api_integration.py::test_ft_02_04_and_05_off_shelf_and_relist_lifecycle PASSED [ 17%]
+tests/test_api_integration.py::test_ft_03_01_filter_by_category PASSED   [ 19%]
+tests/test_api_integration.py::test_ft_03_02_keyword_search_and_cypher_injection_safety PASSED [ 21%]
+tests/test_api_integration.py::test_ft_03_03_pagination_bounds PASSED    [ 22%]
+tests/test_api_integration.py::test_ft_03_04_invalid_sort_and_malformed_json PASSED [ 24%]
+tests/test_api_integration.py::test_ft_04_01_two_person_cycle PASSED     [ 26%]
+tests/test_api_integration.py::test_ft_04_02_three_person_cycle PASSED   [ 28%]
+tests/test_api_integration.py::test_ft_04_03_open_chain_no_cycle PASSED  [ 29%]
+tests/test_api_integration.py::test_ft_04_04_off_shelf_start_returns_empty_notice PASSED [ 31%]
+tests/test_api_integration.py::test_ft_04_05_same_student_complementary_listings_excluded PASSED [ 33%]
+tests/test_api_integration.py::test_ft_04_06_rotation_dedup_across_all_three_starts PASSED [ 35%]
+tests/test_api_integration.py::test_ft_04_07_invalid_depth_422 PASSED    [ 36%]
+tests/test_api_integration.py::test_ft_05_01_off_shelf_deletes_all_edges PASSED [ 38%]
+tests/test_api_integration.py::test_ft_05_02_edit_category_rebuilds_edges_and_updates_cycles PASSED [ 40%]
+tests/test_api_integration.py::test_ft_05_03_and_ft_06_01_02_constraints_idempotency_and_integrity PASSED [ 42%]
+tests/test_api_integration.py::test_graph_overview_health_categories_and_demo_scenarios PASSED [ 43%]
+tests/test_reliability.py::test_rt_01_write_transaction_rollback_leaves_no_orphan PASSED [ 45%]
+tests/test_reliability.py::test_rt_02_concurrent_20_creates_preserve_graph_integrity PASSED [ 47%]
+tests/test_reliability.py::test_rt_03_read_write_concurrency_no_partial_state PASSED [ 49%]
+tests/test_reliability.py::test_rt_06_07_08_triple_import_integrity_and_expired_session PASSED [ 50%]
+tests/test_unit.py::test_password_hash_and_verify_ok PASSED              [ 52%]
+tests/test_unit.py::test_password_verify_wrong_password PASSED           [ 54%]
+tests/test_unit.py::test_password_salt_uniqueness PASSED                 [ 56%]
+tests/test_unit.py::test_password_verify_malformed_hash_returns_false PASSED [ 57%]
+tests/test_unit.py::test_normalize_student_no_trims_and_lowercases PASSED [ 59%]
+tests/test_unit.py::test_normalize_student_no_idempotent PASSED          [ 61%]
+tests/test_unit.py::test_generate_session_token_entropy PASSED           [ 63%]
+tests/test_unit.py::test_graph_lock_allows_concurrent_readers PASSED     [ 64%]
+tests/test_unit.py::test_graph_lock_writer_is_exclusive PASSED           [ 66%]
+tests/test_unit.py::test_graph_lock_writer_priority PASSED               [ 68%]
+tests/test_unit.py::test_graph_lock_read_releases_on_exception PASSED    [ 70%]
+tests/test_unit.py::test_graph_lock_write_releases_on_exception PASSED   [ 71%]
+tests/test_unit.py::test_distinct_participants_valid_3cycle PASSED       [ 73%]
+tests/test_unit.py::test_distinct_participants_rejects_same_student PASSED [ 75%]
+tests/test_unit.py::test_distinct_participants_rejects_duplicate_node PASSED [ 77%]
+tests/test_unit.py::test_canonical_key_rotation_invariant PASSED         [ 78%]
+tests/test_unit.py::test_canonical_key_preserves_direction PASSED        [ 80%]
+tests/test_unit.py::test_normalize_cycles_deduplicates_rotations PASSED  [ 82%]
+tests/test_unit.py::test_normalize_cycles_keeps_reverse_direction PASSED [ 84%]
+tests/test_unit.py::test_build_cycle_view_rotates_display_to_start_listing PASSED [ 85%]
+tests/test_unit.py::test_gap_hints_for_incoming_neighbor_3cycle PASSED   [ 87%]
+tests/test_unit.py::test_gap_hints_includes_direct_2cycle_fallback PASSED [ 89%]
+tests/test_unit.py::test_register_request_rejects_short_password PASSED  [ 91%]
+tests/test_unit.py::test_register_request_strips_whitespace PASSED       [ 92%]
+tests/test_unit.py::test_listing_create_rejects_same_categories PASSED   [ 94%]
+tests/test_unit.py::test_listing_create_rejects_short_title PASSED       [ 96%]
+tests/test_unit.py::test_listing_update_rejects_same_categories PASSED   [ 98%]
+tests/test_unit.py::test_listing_status_rejects_unknown_value PASSED     [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.12.2-final-0 _______________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+app/__init__.py                       0      0   100%
+app/api/__init__.py                   0      0   100%
+app/api/auth_router.py               25      0   100%
+app/api/deps.py                      27      0   100%
+app/api/listings_router.py           27      1    96%   56
+app/api/matches_router.py            30      0   100%
+app/core/__init__.py                  0      0   100%
+app/core/config.py                   26      0   100%
+app/core/errors.py                   30      3    90%   27, 42, 57
+app/core/lock.py                     44      0   100%
+app/core/security.py                 28      0   100%
+app/main.py                          80     10    88%   145-155
+app/models/__init__.py                0      0   100%
+app/models/schemas.py               149      1    99%   30
+app/repositories/__init__.py          0      0   100%
+app/repositories/graph_repo.py      179     26    85%   151-160, 168, 170-172, 174-176, 193-194, 256-264, 571-598
+app/scripts/__init__.py               0      0   100%
+app/scripts/check_integrity.py       19     19     0%   7-32
+app/scripts/import_demo.py           25     25     0%   8-49
+app/services/__init__.py              0      0   100%
+app/services/auth_service.py         56      1    98%   86
+app/services/import_service.py       98      4    96%   133-137
+app/services/listing_service.py     120     20    83%   88, 95, 100, 130-148, 155, 200, 229, 231, 247, 251, 255
+app/services/match_service.py       125      6    95%   61, 152, 231, 234, 261, 264
+---------------------------------------------------------------
+TOTAL                              1088    116    89%
+============================= 57 passed in 20.01s ==============================
